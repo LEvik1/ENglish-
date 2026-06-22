@@ -1,0 +1,3204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnglishMastery — Современные онлайн-курсы английского языка</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES (THEMING)
+       ========================================================================== */
+    :root {
+      /* User Theme (Dark SaaS - Blue Accents) */
+      --bg-base: #0B0F19;
+      --bg-surface: #111827;
+      --bg-card: #1E293B;
+      --bg-card-hover: #2E3E56;
+      
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-glow: rgba(59, 130, 246, 0.45);
+      --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+      --accent-text: #60A5FA;
+      
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(59, 130, 246, 0.3);
+      
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-dark: #6B7280;
+      
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+      
+      --font-heading: 'Outfit', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      
+      --badge-admin-bg: transparent;
+      --badge-admin-border: transparent;
+      --badge-admin-text: transparent;
+      
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Admin Premium Theme (Purple/Gold Accents + Panel UI) */
+    body.theme-admin {
+      --bg-base: #0F0F1A;
+      --bg-surface: #151528;
+      --bg-card: #1D1D35;
+      --bg-card-hover: #28284B;
+      
+      --accent: #D97706; /* Gold */
+      --accent-hover: #B45309;
+      --accent-glow: rgba(139, 92, 246, 0.45); /* Purple glow */
+      --accent-gradient: linear-gradient(135deg, #8B5CF6 0%, #D97706 100%); /* Purple to Gold */
+      --accent-text: #FBBF24; /* Yellow Gold */
+      
+      --border-color: rgba(139, 92, 246, 0.2);
+      --border-hover: rgba(217, 119, 6, 0.5);
+      
+      --badge-admin-bg: rgba(139, 92, 246, 0.15);
+      --badge-admin-border: #8B5CF6;
+      --badge-admin-text: #C4B5FD;
+      
+      --shadow-md: 0 8px 30px rgba(139, 92, 246, 0.15);
+      --shadow-lg: 0 16px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(139, 92, 246, 0.1);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & GENERAL STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      position: relative;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-card);
+      border-radius: 5px;
+      border: 2px solid var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background var(--transition-normal);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.1rem;
+    }
+
+    /* Backdrop Glow Effects */
+    .glow-blur {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.6;
+      pointer-events: none;
+      transition: background var(--transition-normal);
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAV
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(11, 15, 25, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      transition: background var(--transition-normal), border var(--transition-normal);
+    }
+
+    body.theme-admin header {
+      background: rgba(21, 21, 40, 0.8);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-gradient);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-normal);
+    }
+
+    .logo span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background var(--transition-normal);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      transition: width var(--transition-fast);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Badges */
+    .admin-badge {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--badge-admin-bg);
+      border: 1px solid var(--badge-admin-border);
+      color: var(--badge-admin-text);
+      letter-spacing: 0.05em;
+      animation: pulse-border 2s infinite;
+    }
+
+    body.theme-admin .admin-badge {
+      display: inline-block;
+    }
+
+    /* Buttons */
+    .btn-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-circle:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-login {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-login:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    body.theme-admin .btn-login {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: rgba(139, 92, 246, 0.4);
+      color: #C4B5FD;
+    }
+
+    body.theme-admin .btn-login:hover {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: #8B5CF6;
+    }
+
+    /* Burger Menu Mobile */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: 30px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-main);
+      border-radius: 2px;
+      transition: all var(--transition-fast);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 180px 0 100px 0;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -20%, rgba(59, 130, 246, 0.15), rgba(0,0,0,0) 60%);
+      overflow: hidden;
+    }
+
+    body.theme-admin .hero {
+      background: radial-gradient(ellipse at 50% -20%, rgba(139, 92, 246, 0.15), rgba(0,0,0,0) 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 99px;
+      color: var(--accent-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    body.theme-admin .hero-badge {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: rgba(139, 92, 246, 0.2);
+      color: #C4B5FD;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse-dot 1.5s infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background var(--transition-normal);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+    }
+
+    body.theme-admin .btn-primary {
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    body.theme-admin .btn-primary:hover {
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .btn-secondary {
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Floating Art Column */
+    .hero-art-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-art-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(50px);
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      z-index: 2;
+      animation: float-art 6s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       5. WHY IT WORKS (ADVANTAGES)
+       ========================================================================== */
+    .advantages {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .advantage-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px 30px;
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .advantage-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+
+    .advantage-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .advantage-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 24px;
+      transition: all var(--transition-normal);
+    }
+
+    body.theme-admin .advantage-icon {
+      background: rgba(139, 92, 246, 0.1);
+      color: #8B5CF6;
+    }
+
+    .advantage-card:hover .advantage-icon {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .advantage-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .advantage-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       6. COURSES SECTION (CAROUSEL & ADMIN DASHBOARD)
+       ========================================================================== */
+    .courses-section {
+      padding: 100px 0;
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-surface) 50%, var(--bg-base) 100%);
+    }
+
+    /* Admin Dashboard Panel */
+    .admin-dashboard {
+      display: none;
+      background: rgba(29, 29, 53, 0.6);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 50px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-md);
+      animation: fade-in 0.5s ease-out;
+    }
+
+    body.theme-admin .admin-dashboard {
+      display: block;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+    }
+
+    .dashboard-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(217, 119, 6, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F59E0B;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Add Course Trigger Wrapper */
+    .courses-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .admin-controls-panel {
+      display: none;
+      gap: 10px;
+    }
+
+    body.theme-admin .admin-controls-panel {
+      display: flex;
+    }
+
+    .btn-admin-action {
+      background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-admin-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Carousel Wrapper */
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 10px 0 30px 0;
+    }
+
+    .carousel-track-wrapper {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform var(--transition-slow);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 33.3333%;
+      padding: 0 15px;
+      box-sizing: border-box;
+      transition: transform var(--transition-normal);
+    }
+
+    /* Course Card Design */
+    .course-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    body.theme-admin .course-card {
+      background: var(--bg-card);
+      border-color: rgba(139, 92, 246, 0.15);
+    }
+
+    body.theme-admin .course-card:hover {
+      border-color: rgba(217, 119, 6, 0.4);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.1);
+    }
+
+    .course-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: #1f2937;
+    }
+
+    .course-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .course-card:hover .course-img {
+      transform: scale(1.08);
+    }
+
+    .course-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(11, 15, 25, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .course-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .course-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .course-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .course-price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .course-price {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .btn-buy {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Admin Action Overlay Buttons */
+    .admin-card-actions {
+      display: none;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    body.theme-admin .admin-card-actions {
+      display: flex;
+    }
+
+    .btn-card-admin {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(15, 15, 26, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-card-admin:hover {
+      transform: scale(1.1);
+    }
+
+    .btn-card-admin.edit:hover {
+      background: #8B5CF6;
+      border-color: #8B5CF6;
+    }
+
+    .btn-card-admin.delete:hover {
+      background: #EF4444;
+      border-color: #EF4444;
+    }
+
+    /* Carousel Navigation Arrows */
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 5;
+      transform: translateY(-50%);
+    }
+
+    .carousel-arrow {
+      width: 50px;
+      height: 50px;
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      pointer-events: auto;
+      transition: all var(--transition-fast);
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .carousel-arrow.prev {
+      margin-left: -20px;
+    }
+
+    .carousel-arrow.next {
+      margin-right: -20px;
+    }
+
+    /* Carousel Indicators (Dots) */
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 30px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--accent);
+      border-color: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       7. SELLING TEXT (METHODOLOGY)
+       ========================================================================== */
+    .selling-text {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .selling-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .selling-art {
+      width: 100%;
+      height: auto;
+      max-width: 460px;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      transform: rotate(-1.5deg);
+      transition: transform var(--transition-normal);
+    }
+
+    .selling-grid:hover .selling-art {
+      transform: rotate(0deg);
+    }
+
+    .selling-content h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .selling-content h3 span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .selling-p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .selling-p strong {
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       8. REVIEWS (TESTIMONIALS)
+       ========================================================================== */
+    .reviews {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: all var(--transition-normal);
+    }
+
+    .review-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .review-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .review-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-name {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .review-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      color: #F59E0B; /* Gold stars */
+    }
+
+    .review-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    footer {
+      background: #080A10;
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 40px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    body.theme-admin footer {
+      background: #0E0E1B;
+      border-color: rgba(139, 92, 246, 0.15);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-desc {
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    .footer-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-link a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .social-icon:hover {
+      color: #fff;
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       10. DRAWER: SHOPPING CART
+       ========================================================================== */
+    .cart-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-normal);
+    }
+
+    .cart-drawer-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right var(--transition-normal);
+    }
+
+    .cart-drawer.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-close-drawer {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-close-drawer:hover {
+      color: #fff;
+      transform: rotate(90deg);
+    }
+
+    .cart-items-container {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Empty Cart State */
+    .cart-empty-state {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      gap: 16px;
+    }
+
+    .cart-empty-icon {
+      color: var(--text-dark);
+      animation: float-art 4s ease-in-out infinite;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      animation: slide-in-item 0.3s ease-out;
+    }
+
+    .cart-item-img {
+      width: 70px;
+      aspect-ratio: 16/10;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #1f2937;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .cart-item-price {
+      font-weight: 700;
+      color: var(--accent-text);
+      font-size: 0.9rem;
+    }
+
+    .btn-remove-item {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-remove-item:hover {
+      color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .cart-footer {
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-total-label {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .cart-total-price {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-checkout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    /* ==========================================================================
+       11. MODALS (AUTH & COURSE MANAGE)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-normal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: scale(0.9) translateY(20px);
+      transition: transform var(--transition-normal);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 10px;
+      margin-top: 10px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    /* User Role Label indicator */
+    .role-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .role-hint code {
+      background: var(--bg-card);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    /* Checkout Success Modal Styling */
+    .checkout-success-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 30px;
+    }
+
+    .success-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10B981;
+      margin-bottom: 24px;
+      animation: float-art 5s ease-in-out infinite;
+    }
+
+    .success-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .success-desc {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .success-confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       12. ANIMATIONS & TRANSITIONS
+       ========================================================================== */
+    @keyframes pulse-dot {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.6;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+        box-shadow: 0 0 12px var(--accent);
+      }
+      100% {
+        transform: scale(0.9);
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes pulse-border {
+      0% {
+        border-color: rgba(139, 92, 246, 0.4);
+      }
+      50% {
+        border-color: rgba(139, 92, 246, 1);
+        box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+      }
+      100% {
+        border-color: rgba(139, 92, 246, 0.4);
+      }
+    }
+
+    @keyframes float-art {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slide-in-item {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Scroll animations using CSS class + JS IntersectionObserver */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVENESS (MEDIA QUERIES)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 3.2rem;
+      }
+      .carousel-slide {
+        flex: 0 0 50%; /* Show 2 slides on tablets */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        height: 70px;
+      }
+      
+      nav {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--bg-surface);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 50px 30px;
+        gap: 30px;
+        transition: left var(--transition-normal);
+        border-top: 1px solid var(--border-color);
+        z-index: 99;
+      }
+
+      nav.mobile-active {
+        left: 0;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+      }
+
+      .nav-link {
+        font-size: 1.2rem;
+      }
+
+      .nav-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 16px;
+      }
+
+      .btn-login {
+        width: 100%;
+        justify-content: center;
+        padding: 14px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      /* Burger menu transform animations */
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .hero {
+        padding: 120px 0 60px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .hero-desc {
+        font-size: 1.05rem;
+        margin-bottom: 30px;
+      }
+
+      .hero-cta {
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-art {
+        max-width: 280px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .carousel-slide {
+        flex: 0 0 100%; /* Show 1 slide on smaller mobile */
+      }
+
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+      }
+
+      .carousel-arrow.prev {
+        margin-left: 0px;
+      }
+
+      .carousel-arrow.next {
+        margin-right: 0px;
+      }
+
+      .selling-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .selling-art {
+        order: -1;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+      .cart-drawer {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="glow-blur" style="top: 10%; left: -5%;"></div>
+  <div class="glow-blur" style="top: 40%; right: -5%;"></div>
+  <div class="glow-blur" style="top: 80%; left: 10%;"></div>
+
+  <!-- ==========================================================================
+       HEADER SECTION
+       ========================================================================== */ -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <!-- Graduation Cap Icon SVG -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        </div>
+        English<span>Mastery</span>
+      </a>
+
+      <nav id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#why-us" class="nav-link">Почему мы</a></li>
+          <li><a href="#courses" class="nav-link">Курсы</a></li>
+          <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn-circle" id="btn-open-cart" title="Открыть корзину">
+            <!-- Shopping Cart Icon SVG -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-badge" id="cart-badge-count">0</span>
+          </button>
+          
+          <span class="admin-badge">ADMIN MODE</span>
+          
+          <button class="btn-login" id="btn-auth-toggle">
+            <!-- User Icon SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="auth-btn-text">Войти</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="menu-toggle" id="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== */ -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Набор на новый поток открыт
+        </div>
+        <h1 class="hero-title">Выучи английский и начни говорить уже через <span>30 дней</span></h1>
+        <p class="hero-desc">
+          Откажись от скучной школьной зубрежки. Практикуй живой разговорный язык на разборе любимых фильмов, общайся с единомышленниками и достигай измеримых результатов по авторской методике.
+        </p>
+        <div class="hero-cta">
+          <a href="#courses" class="btn-primary">
+            Начать обучение
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#why-us" class="btn-secondary">Узнать больше</a>
+        </div>
+      </div>
+      <div class="hero-art-container">
+        <div class="hero-art-bg"></div>
+        <!-- Beautiful SVG Floating Graphic representing language global communication -->
+        <svg class="hero-art" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="artGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#60A5FA" />
+              <stop offset="100%" stop-color="#1D4ED8" />
+            </linearGradient>
+            <linearGradient id="artGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#D97706" />
+            </linearGradient>
+            <linearGradient id="artGradAdmin" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C4B5FD" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+            <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="15" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <!-- Global Net Circles -->
+          <circle cx="250" cy="250" r="160" stroke="#1F2937" stroke-width="2" stroke-dasharray="8 8" />
+          <circle cx="250" cy="250" r="210" stroke="#1F2937" stroke-width="1.5" />
+          
+          <!-- Outer Floating Orbs -->
+          <circle cx="110" cy="180" r="24" fill="url(#artGrad1)" filter="url(#glowEffect)" opacity="0.8" />
+          <circle cx="390" cy="320" r="30" fill="url(#artGrad2)" opacity="0.8" />
+          <circle cx="350" cy="120" r="16" fill="url(#artGrad1)" opacity="0.6" />
+          
+          <!-- Speech Bubbles (Visual Representation of conversation) -->
+          <g filter="url(#glowEffect)">
+            <!-- Left Blue Dialog Bubble -->
+            <path d="M120 270 C120 231 151 200 190 200 H230 C269 200 300 231 300 270 C300 309 269 340 230 340 H180 L130 370 V340 C124 332 120 311 120 270 Z" fill="url(#artGrad1)" />
+            <!-- Text representation in bubble -->
+            <rect x="160" y="245" width="80" height="8" rx="4" fill="#FFFFFF" />
+            <rect x="160" y="265" width="100" height="8" rx="4" fill="#FFFFFF" />
+            <rect x="160" y="285" width="50" height="8" rx="4" fill="#FFFFFF" opacity="0.7" />
+          </g>
+
+          <g>
+            <!-- Right Orange/Purple Dialog Bubble -->
+            <path d="M380 230 C380 197 353 170 320 170 H290 C257 170 230 197 230 230 C230 263 257 290 290 290 H330 L370 315 V290 C376 283 380 265 380 230 Z" fill="url(#artGrad2)" class="dynamic-art-bubble" />
+            <!-- Text representation in bubble -->
+            <rect x="260" y="210" width="70" height="6" rx="3" fill="#FFFFFF" />
+            <rect x="260" y="226" width="50" height="6" rx="3" fill="#FFFFFF" />
+            <rect x="260" y="242" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.7" />
+          </g>
+
+          <!-- Little Stars/Aesthetic elements -->
+          <path d="M250 80 L253 88 L261 91 L253 94 L250 102 L247 94 L239 91 L247 88 Z" fill="#FBBF24" />
+          <path d="M140 400 L142 405 L147 407 L142 409 L140 414 L138 409 L133 407 L138 405 Z" fill="#60A5FA" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHY WE SECTION (ADVANTAGES)
+       ========================================================================== */ -->
+  <section class="advantages reveal-on-scroll" id="why-us">
+    <div class="container">
+      <h2 class="section-title">Почему это <span>действительно</span> работает?</h2>
+      <p class="section-subtitle">Мы разработали интерактивную edtech-систему, которая выведет твой английский на новый уровень быстрее традиционных методов.</p>
+      
+      <div class="advantages-grid">
+        <!-- Card 1 -->
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <!-- Speaking Icon SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="advantage-title">70% Разговорной практики</h3>
+          <p class="advantage-desc">Забудь про бесконечные правила грамматики. Наша цель — разговорить тебя с первого же занятия с помощью симуляций и клубов.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <!-- Cinema Icon SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+          </div>
+          <h3 class="advantage-title">Кино-методология</h3>
+          <p class="advantage-desc">Учи реальный сленг и живую интонацию по отрывкам из сериалов Netflix и культовых фильмов без зубрежки списков.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <!-- Lightning/Fast Icon SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 class="advantage-title">Микрообучение</h3>
+          <p class="advantage-desc">Короткие уроки по 15 минут в день легко встроить в любой рабочий график. Учись в метро, в очереди или за чашкой кофе.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="advantage-card">
+          <div class="advantage-icon">
+            <!-- Target Icon SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3 class="advantage-title">Гарантия результата</h3>
+          <p class="advantage-desc">Мы настолько уверены в своей системе, что вернем деньги в полном объеме, если ты не заметишь прогресса за 30 дней.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COURSES SECTION (WITH CAROUSEL)
+       ========================================================================== */ -->
+  <section class="courses-section reveal-on-scroll" id="courses">
+    <div class="container">
+      <h2 class="section-title">Каталог авторских <span>курсов</span></h2>
+      <p class="section-subtitle">Выбирай направление обучения под свои конкретные задачи: от путешествий до продвинутых бизнес-переговоров.</p>
+
+      <!-- ==================== ADMIN PANEL DASHBOARD ==================== -->
+      <div class="admin-dashboard" id="admin-dashboard">
+        <div class="dashboard-header">
+          <div class="dashboard-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+            Панель Администратора
+          </div>
+          <div style="font-size: 0.85rem; color: #F59E0B; font-weight: 600;">PREMIUM ACCESS</div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <!-- Book Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Всего курсов</span>
+              <span class="stat-value" id="stat-courses-count">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <!-- Users Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Симуляция покупок</span>
+              <span class="stat-value" id="stat-sales-count">142</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <!-- Money Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Симулированный доход</span>
+              <span class="stat-value" id="stat-revenue">708 580 ₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Panel (Add Course button) -->
+      <div class="courses-actions">
+        <div></div> <!-- Spacer -->
+        <div class="admin-controls-panel">
+          <button class="btn-admin-action" id="btn-trigger-add-course">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Добавить курс
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== COURSES SLIDER (CAROUSEL) ==================== -->
+      <div class="carousel-container">
+        
+        <div class="carousel-track-wrapper">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Dynamic Cards Injected via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Carousel Arrows -->
+        <div class="carousel-nav">
+          <button class="carousel-arrow prev" id="btn-carousel-prev" aria-label="Предыдущий слайд">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <button class="carousel-arrow next" id="btn-carousel-next" aria-label="Следующий слайд">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- Carousel Dot Indicators -->
+        <div class="carousel-dots" id="carousel-dots">
+          <!-- Dynamic Dot indicators injected here -->
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SELLING METHODOLOGY SECTION
+       ========================================================================== */ -->
+  <section class="selling-text reveal-on-scroll">
+    <div class="container selling-grid">
+      <img src="images/advanced.png" alt="English Mastery Advanced Cover Illustration" class="selling-art">
+      <div class="selling-content">
+        <h3>Почему школьная система <span>не работает</span> для 95% людей?</h3>
+        <p class="selling-p">
+          Годами люди изучают правила, времена глаголов и составляют списки лексики, но при столкновении с реальным носителем впадают в ступор. <strong>Причина проста: отсутствие практического контекста.</strong> Школьная программа обучает анализу языка, а не его использованию.
+        </p>
+        <p class="selling-p">
+          Наш метод основан на <strong>иммерсивности (полном погружении)</strong>. Мы моделируем жизненные ситуации и обучаем вас языку посредством современных медиа: сериалов, песен, разборов диалогов. Вы осваиваете английский так же, как в детстве освоили родной язык — через практику и восприятие образов.
+        </p>
+        <p class="selling-p">
+          В результате за 30 дней интенсивных занятий вы преодолеете языковой барьер, избавитесь от русского акцента и начнете строить предложения интуитивно, без перевода слов в голове.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       REVIEWS SECTION
+       ========================================================================== */ -->
+  <section class="reviews reveal-on-scroll" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Что говорят наши <span>студенты</span></h2>
+      <p class="section-subtitle">Отзывы реальных выпускников, которые изменили свою жизнь благодаря свободному английскому.</p>
+      
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <img src="images/speaking.png" alt="Алексей" class="review-avatar">
+            <div class="review-info">
+              <span class="review-name">Алексей Воронов</span>
+              <span class="review-role">Senior Product Manager в IT</span>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="review-text">
+            "Мне срочно требовалось пройти собеседование на английском в зарубежную компанию. Курс Business English сэкономил мне кучу времени. Никакой воды, только актуальный вокабуляр для переговоров и питчей. Итог: офер в Амстердам!"
+          </p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <img src="images/movies.png" alt="Мария" class="review-avatar">
+            <div class="review-info">
+              <span class="review-name">Мария Куликова</span>
+              <span class="review-role">Дизайнер интерфейсов</span>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="review-text">
+            "Методика с фильмами — просто пушка! Смотрю теперь 'Друзей' и 'Интерстеллар' без субтитров и наконец понимаю шутки и сленг, которые не переводят буквально. Очень рекомендую тем, кто устал от скучных учебников!"
+          </p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-header">
+            <img src="images/travel.png" alt="Дмитрий" class="review-avatar">
+            <div class="review-info">
+              <span class="review-name">Дмитрий Леонов</span>
+              <span class="review-role">Предприниматель</span>
+            </div>
+          </div>
+          <div class="review-stars">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" opacity="0.4"/></svg>
+          </div>
+          <p class="review-text">
+            "Раньше в путешествиях общался жестами. Прошел курс Travel English перед поездкой в Азию. Теперь спокойно бронирую отели, заказываю еду, общаюсь в аэропортах без страха и гугл-транслейтора. Крутой практический курс!"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER SECTION
+       ========================================================================== */ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            English<span>Mastery</span>
+          </a>
+          <p class="footer-desc">
+            Современная экосистема для изучения английского языка с упором на разговорную практику и понимание живой речи.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Навигация</h4>
+          <ul class="footer-links">
+            <li class="footer-link"><a href="#why-us">Почему мы</a></li>
+            <li class="footer-link"><a href="#courses">Курсы</a></li>
+            <li class="footer-link"><a href="#reviews">Отзывы</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Контакты</h4>
+          <ul class="footer-links">
+            <li class="footer-link">support@englishmastery.com</li>
+            <li class="footer-link">8 (800) 555-35-35</li>
+            <li class="footer-link">Москва, ул. Цифровая, д. 42</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 EnglishMastery. Все права защищены.
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon" title="Telegram">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.24-5.54 3.65-.52.36-.97.53-1.34.52-.42-.01-1.22-.24-1.82-.44-.73-.24-1.31-.37-1.26-.78.03-.22.33-.44.9-.67 3.52-1.53 5.87-2.54 7.04-3 3.35-1.34 4.04-1.58 4.5-.16.1.28.09.6.01.81z"/></svg>
+          </a>
+          <a href="#" class="social-icon" title="YouTube">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23 12s0-3.85-.5-5.42A3 3 0 0 0 20.4 4.5C18.82 4 12 4 12 4s-6.82 0-8.4.5A3 3 0 0 0 .5 6.58C0 8.15 0 12 0 12s0 3.85.5 5.42a3 3 0 0 0 2.1 2.08C4.18 20 12 20 12 20s6.82 0 8.4-.5a3 3 0 0 0 2.1-2.08C23 15.85 23 12 23 12zM9.5 8.5l6.5 3.5-6.5 3.5v-7z"/></svg>
+          </a>
+          <a href="#" class="social-icon" title="VK">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19.13 2H4.87C3.29 2 2 3.29 2 4.87v14.26C2 20.71 3.29 22 4.87 22H12v-7.23H9.57v-3.05H12v-2.27c0-2.4 1.42-3.71 3.61-3.71 1.05 0 2.15.19 2.15.19v2.36h-1.21c-1.19 0-1.56.74-1.56 1.5v1.8h2.66l-.42 3.05h-2.24V22h3.75c1.58 0 2.87-1.29 2.87-2.87V4.87C22 3.29 20.71 2 19.13 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODALS & DRAWER OVERLAYS
+       ========================================================================== */ -->
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <div class="cart-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Ваша корзина
+      </div>
+      <button class="btn-close-drawer" id="btn-close-cart" aria-label="Закрыть корзину">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Items List -->
+    <div class="cart-items-container" id="cart-items-list">
+      <!-- Dynamic cart items injected here -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Итого к оплате:</span>
+        <span class="cart-total-price" id="cart-total-sum">0 ₽</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout">Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- Authentication Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="auth-modal-title">Вход в аккаунт</div>
+        <button class="btn-close-drawer" id="btn-close-auth" aria-label="Закрыть окно">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="auth-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="username">Имя пользователя / Логин</label>
+            <input class="form-input" type="text" id="username" required placeholder="Введите имя">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Пароль</label>
+            <input class="form-input" type="password" id="password" required placeholder="Введите пароль">
+          </div>
+          <button type="submit" class="btn-submit">Войти</button>
+          
+          <div class="role-hint">
+            Войдите как <code>lev</code> с паролем <code>1234</code> для ADMIN-доступа. <br>Любые другие данные авторизуют вас как USER.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Course Modal -->
+  <div class="modal-overlay" id="course-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="course-modal-title">Добавить новый курс</div>
+        <button class="btn-close-drawer" id="btn-close-course-modal" aria-label="Закрыть окно">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="course-form">
+          <!-- Hidden field to check if we are editing -->
+          <input type="hidden" id="course-form-id">
+          
+          <div class="form-group">
+            <label class="form-label" for="course-title">Название курса</label>
+            <input class="form-input" type="text" id="course-title" required placeholder="Например: Travel English">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="course-desc">Описание курса</label>
+            <textarea class="form-input" id="course-desc" required rows="3" placeholder="Краткое описание методологии и целей курса..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="course-price">Стоимость (₽)</label>
+            <input class="form-input" type="number" id="course-price" required placeholder="Например: 4990">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="course-image">Изображение (URL или выбор шаблона)</label>
+            <select class="form-input" id="course-image">
+              <option value="images/beginner.png">Beginner English Cover (images/beginner.png)</option>
+              <option value="images/speaking.png">Speaking Practice Cover (images/speaking.png)</option>
+              <option value="images/business.png">Business English Cover (images/business.png)</option>
+              <option value="images/movies.png">Movies English Cover (images/movies.png)</option>
+              <option value="images/travel.png">Travel English Cover (images/travel.png)</option>
+              <option value="images/advanced.png">Advanced English Cover (images/advanced.png)</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn-submit" id="btn-submit-course">Добавить курс</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Success Modal -->
+  <div class="modal-overlay" id="checkout-success-modal">
+    <div class="modal-card" style="position: relative;">
+      <canvas class="success-confetti-canvas" id="confetti-canvas"></canvas>
+      <div class="modal-header" style="border: none; padding-bottom: 0;">
+        <button class="btn-close-drawer" id="btn-close-success" style="position: absolute; right: 24px; top: 24px; z-index: 20;" aria-label="Закрыть окно">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="checkout-success-body">
+        <div class="success-icon-wrapper">
+          <!-- Checkmark Icon SVG -->
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 class="success-title">Заказ оформлен!</h3>
+        <p class="success-desc">
+          Спасибо за доверие к EnglishMastery. Наш куратор свяжется с вами по указанному телефону/почте в течение 10 минут, чтобы открыть доступ к личному кабинету платформы.
+        </p>
+        <button class="btn-primary" id="btn-success-close-action" style="padding: 12px 30px; font-size: 0.95rem;">Отлично</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC
+       ========================================================================== */ -->
+  <script>
+    /* ==========================================================================
+       A. DATA STORE (localStorage initialization)
+       ========================================================================== */
+    const DEFAULT_COURSES = [
+      {
+        id: "1",
+        title: "Beginner English",
+        desc: "Идеальный старт для тех, кто начинает с нуля. Заложим фундаментальные знания, научимся строить простые предложения и снимем первый языковой барьер.",
+        price: 3990,
+        image: "images/beginner.png",
+        badge: "С нуля (A1)"
+      },
+      {
+        id: "2",
+        title: "Speaking Practice",
+        desc: "Интенсивный тренинг для преодоления страха речи. Моделируем бытовые диалоги, практикуем произношение и учимся свободно излагать свои мысли в любой беседе.",
+        price: 4590,
+        image: "images/speaking.png",
+        badge: "Разговорный (A2-B1)"
+      },
+      {
+        id: "3",
+        title: "Business English",
+        desc: "Курс для специалистов и предпринимателей. Подготовка к прохождению собеседований, написанию писем партнерам, ведению переговоров и презентаций проектов.",
+        price: 6990,
+        image: "images/business.png",
+        badge: "Карьера (B2)"
+      },
+      {
+        id: "4",
+        title: "Movies English",
+        desc: "Учите английский по любимым сериалам и фильмам. Научитесь понимать акценты на слух, разбираться в юморе и фразеологизмах без закадрового дубляжа.",
+        price: 4990,
+        image: "images/movies.png",
+        badge: "Хит (A2-B2)"
+      },
+      {
+        id: "5",
+        title: "Travel English",
+        desc: "Все, что нужно для комфортного нахождения за границей. От бронирования отеля и заказа в ресторане до чрезвычайных ситуаций в аэропорту.",
+        price: 4290,
+        image: "images/travel.png",
+        badge: "Туризм (A1-A2)"
+      },
+      {
+        id: "6",
+        title: "Advanced English",
+        desc: "Глубокое погружение для уверенных спикеров. Освоим тончайшие нюансы стилистики, продвинутые идиомы и научимся аргументировать сложные темы.",
+        price: 7990,
+        image: "images/advanced.png",
+        badge: "Профи (C1)"
+      }
+    ];
+
+    // Read or initialize states
+    let courses = JSON.parse(localStorage.getItem('em_courses')) || DEFAULT_COURSES;
+    let cart = JSON.parse(localStorage.getItem('em_cart')) || [];
+    let currentRole = localStorage.getItem('em_role') || 'USER'; // 'USER' or 'ADMIN'
+
+    // Simulated sales and revenue
+    let salesCount = parseInt(localStorage.getItem('em_sales_count')) || 142;
+    let revenueSum = parseInt(localStorage.getItem('em_revenue')) || 708580;
+
+    // Save states to LocalStorage
+    function saveCoursesToStorage() {
+      localStorage.setItem('em_courses', JSON.stringify(courses));
+    }
+    function saveCartToStorage() {
+      localStorage.setItem('em_cart', JSON.stringify(cart));
+    }
+    function saveRoleToStorage() {
+      localStorage.setItem('em_role', currentRole);
+    }
+    function saveStatsToStorage() {
+      localStorage.setItem('em_sales_count', salesCount);
+      localStorage.setItem('em_revenue', revenueSum);
+    }
+
+    /* ==========================================================================
+       B. SECTIONS & DOM ELEMENTS
+       ========================================================================== */
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const body = document.body;
+
+    const btnAuthToggle = document.getElementById('btn-auth-toggle');
+    const authBtnText = document.getElementById('auth-btn-text');
+    const authModal = document.getElementById('auth-modal');
+    const btnCloseAuth = document.getElementById('btn-close-auth');
+    const authForm = document.getElementById('auth-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    const btnOpenCart = document.getElementById('btn-open-cart');
+    const btnCloseCart = document.getElementById('btn-close-cart');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartItemsList = document.getElementById('cart-items-list');
+    const cartBadgeCount = document.getElementById('cart-badge-count');
+    const cartTotalSum = document.getElementById('cart-total-sum');
+    const btnCheckout = document.getElementById('btn-checkout');
+
+    const checkoutSuccessModal = document.getElementById('checkout-success-modal');
+    const btnCloseSuccess = document.getElementById('btn-close-success');
+    const btnSuccessCloseAction = document.getElementById('btn-success-close-action');
+
+    const adminDashboard = document.getElementById('admin-dashboard');
+    const statCoursesCount = document.getElementById('stat-courses-count');
+    const statSalesCount = document.getElementById('stat-sales-count');
+    const statRevenue = document.getElementById('stat-revenue');
+    const btnTriggerAddCourse = document.getElementById('btn-trigger-add-course');
+
+    const courseModal = document.getElementById('course-modal');
+    const courseModalTitle = document.getElementById('course-modal-title');
+    const btnCloseCourseModal = document.getElementById('btn-close-course-modal');
+    const courseForm = document.getElementById('course-form');
+    const courseFormId = document.getElementById('course-form-id');
+    const courseTitleInput = document.getElementById('course-title');
+    const courseDescInput = document.getElementById('course-desc');
+    const coursePriceInput = document.getElementById('course-price');
+    const courseImageSelect = document.getElementById('course-image');
+    const btnSubmitCourse = document.getElementById('btn-submit-course');
+
+    const carouselTrack = document.getElementById('carousel-track');
+    const btnCarouselPrev = document.getElementById('btn-carousel-prev');
+    const btnCarouselNext = document.getElementById('btn-carousel-next');
+    const carouselDotsContainer = document.getElementById('carousel-dots');
+
+    /* ==========================================================================
+       C. CAROUSEL ENGINE (SLIDER LOGIC)
+       ========================================================================== */
+    let carouselIndex = 0;
+    let autoSlideInterval;
+    let slidesCount = 0;
+    let itemsPerView = 3; // default for desktop
+    let isTransitioning = false;
+
+    // Detect viewports for slides count
+    function checkItemsPerView() {
+      const width = window.innerWidth;
+      if (width <= 768) {
+        itemsPerView = 1;
+      } else if (width <= 1024) {
+        itemsPerView = 2;
+      } else {
+        itemsPerView = 3;
+      }
+    }
+
+    // Initialize Carousel
+    function initCarousel() {
+      checkItemsPerView();
+      carouselTrack.innerHTML = '';
+      slidesCount = courses.length;
+
+      if (slidesCount === 0) {
+        carouselTrack.innerHTML = '<div style="width: 100%; text-align: center; color: var(--text-muted); padding: 40px 0;">Каталог курсов пуст. Добавьте новый курс.</div>';
+        carouselDotsContainer.innerHTML = '';
+        btnCarouselPrev.style.display = 'none';
+        btnCarouselNext.style.display = 'none';
+        return;
+      }
+
+      btnCarouselPrev.style.display = 'flex';
+      btnCarouselNext.style.display = 'flex';
+
+      // We clone items to support infinite scroll.
+      // We prepend itemsPerView clones of the last courses and append itemsPerView clones of the first courses.
+      const clonedStart = [];
+      const clonedEnd = [];
+
+      for (let i = 0; i < itemsPerView; i++) {
+        // Clone from end to prepend
+        const endIdx = (slidesCount - 1 - (i % slidesCount) + slidesCount) % slidesCount;
+        clonedStart.unshift(courses[endIdx]);
+
+        // Clone from start to append
+        const startIdx = i % slidesCount;
+        clonedEnd.push(courses[startIdx]);
+      }
+
+      const totalSlidesToRender = [...clonedStart, ...courses, ...clonedEnd];
+
+      totalSlidesToRender.forEach((course, renderIdx) => {
+        // Find if this is a clone or original to match course ID
+        const cardHTML = createCourseCardHTML(course);
+        carouselTrack.appendChild(cardHTML);
+      });
+
+      // Position carousel initially at the first actual item (offset by itemsPerView clones)
+      carouselIndex = itemsPerView;
+      updateCarouselPosition(false);
+      buildCarouselDots();
+      startAutoSlide();
+    }
+
+    function createCourseCardHTML(course) {
+      const slideDiv = document.createElement('div');
+      slideDiv.className = 'carousel-slide';
+      
+      const formattedPrice = Number(course.price).toLocaleString('ru-RU') + ' ₽';
+      
+      slideDiv.innerHTML = `
+        <div class="course-card" data-id="${course.id}">
+          <div class="admin-card-actions">
+            <button class="btn-card-admin edit" onclick="openEditCourseModal('${course.id}')" title="Редактировать курс">
+              <!-- Edit Icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+            <button class="btn-card-admin delete" onclick="deleteCourse('${course.id}')" title="Удалить курс">
+              <!-- Delete Icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            </button>
+          </div>
+          <div class="course-img-wrapper">
+            <img src="${course.image}" alt="${course.title}" class="course-img">
+            <span class="course-badge">${course.badge || 'Курс'}</span>
+          </div>
+          <div class="course-content">
+            <h3 class="course-title">${course.title}</h3>
+            <p class="course-desc">${course.desc}</p>
+            <div class="course-footer">
+              <div class="course-price-block">
+                <span class="price-label">Стоимость курса</span>
+                <span class="course-price">${formattedPrice}</span>
+              </div>
+              <button class="btn-buy" onclick="addToCart('${course.id}')">Купить</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return slideDiv;
+    }
+
+    function updateCarouselPosition(useTransition = true) {
+      if (useTransition) {
+        carouselTrack.style.transition = `transform var(--transition-slow)`;
+      } else {
+        carouselTrack.style.transition = 'none';
+      }
+      
+      const slidePercent = 100 / itemsPerView;
+      const offset = -(carouselIndex * slidePercent);
+      carouselTrack.style.transform = `translateX(${offset}%)`;
+
+      // Update dot states
+      let activeDotIdx = (carouselIndex - itemsPerView) % slidesCount;
+      if (activeDotIdx < 0) activeDotIdx += slidesCount;
+
+      const dots = carouselDotsContainer.querySelectorAll('.carousel-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === activeDotIdx) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    function handleNextSlide() {
+      if (isTransitioning || slidesCount === 0) return;
+      isTransitioning = true;
+      carouselIndex++;
+      updateCarouselPosition(true);
+
+      // Check boundary after transition finishes
+      setTimeout(() => {
+        if (carouselIndex >= slidesCount + itemsPerView) {
+          // Jump to original starting index without animation
+          carouselIndex = itemsPerView;
+          updateCarouselPosition(false);
+        }
+        isTransitioning = false;
+      }, 800); // matching transition duration (0.8s)
+    }
+
+    function handlePrevSlide() {
+      if (isTransitioning || slidesCount === 0) return;
+      isTransitioning = true;
+      carouselIndex--;
+      updateCarouselPosition(true);
+
+      setTimeout(() => {
+        if (carouselIndex < itemsPerView) {
+          // Jump to cloned position near the end
+          carouselIndex = slidesCount + itemsPerView - 1;
+          updateCarouselPosition(false);
+        }
+        isTransitioning = false;
+      }, 800);
+    }
+
+    function buildCarouselDots() {
+      carouselDotsContainer.innerHTML = '';
+      for (let i = 0; i < slidesCount; i++) {
+        const dot = document.createElement('button');
+        dot.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+        dot.ariaLabel = `Перейти к слайду ${i + 1}`;
+        dot.addEventListener('click', () => {
+          if (isTransitioning) return;
+          stopAutoSlide();
+          carouselIndex = i + itemsPerView;
+          updateCarouselPosition(true);
+          startAutoSlide();
+        });
+        carouselDotsContainer.appendChild(dot);
+      }
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      if (slidesCount > itemsPerView) {
+        autoSlideInterval = setInterval(handleNextSlide, 3500);
+      }
+    }
+
+    function stopAutoSlide() {
+      if (autoSlideInterval) {
+        clearInterval(autoSlideInterval);
+      }
+    }
+
+    // Set up Carousel arrow clicks
+    btnCarouselNext.addEventListener('click', () => {
+      stopAutoSlide();
+      handleNextSlide();
+      startAutoSlide();
+    });
+
+    btnCarouselPrev.addEventListener('click', () => {
+      stopAutoSlide();
+      handlePrevSlide();
+      startAutoSlide();
+    });
+
+    // Reinitialize on window resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        initCarousel();
+      }, 150);
+    });
+
+    /* ==========================================================================
+       D. AUTHENTICATION & ROLE SWITCH
+       ========================================================================== */
+    function checkRoleStatus() {
+      if (currentRole === 'ADMIN') {
+        body.classList.add('theme-admin');
+        authBtnText.innerText = 'Выйти (Admin)';
+        
+        // Show Admin dashboard
+        adminDashboard.style.display = 'block';
+        btnTriggerAddCourse.style.display = 'flex';
+        
+        // Update stats dashboard
+        statCoursesCount.innerText = courses.length;
+        statSalesCount.innerText = salesCount;
+        statRevenue.innerText = revenueSum.toLocaleString('ru-RU') + ' ₽';
+      } else {
+        body.classList.remove('theme-admin');
+        authBtnText.innerText = 'Войти';
+        
+        // Hide Admin Dashboard
+        adminDashboard.style.display = 'none';
+        btnTriggerAddCourse.style.display = 'none';
+      }
+      
+      saveRoleToStorage();
+      initCarousel(); // Re-render carousel to show/hide admin controls on cards
+    }
+
+    btnAuthToggle.addEventListener('click', () => {
+      if (currentRole === 'ADMIN') {
+        // Log out admin to regular user
+        currentRole = 'USER';
+        checkRoleStatus();
+        alert('Вы вышли из режима Администратора. Цветовая гамма переключена на стандартную.');
+      } else {
+        openModal(authModal);
+      }
+    });
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (username === 'lev' && password === '1234') {
+        currentRole = 'ADMIN';
+        checkRoleStatus();
+        closeModal(authModal);
+        alert('Успешный вход! Активирован режим ADMIN. Цветовая тема изменена на фиолетово-золотую панель.');
+      } else {
+        currentRole = 'USER';
+        checkRoleStatus();
+        closeModal(authModal);
+        alert(`Вы вошли как обычный пользователь: ${username}`);
+      }
+
+      // Reset fields
+      usernameInput.value = '';
+      passwordInput.value = '';
+    });
+
+    /* ==========================================================================
+       E. ADMIN FUNCTIONS (ADD, EDIT, DELETE COURSES)
+       ========================================================================== */
+    
+    // Trigger open Add Course Modal
+    btnTriggerAddCourse.addEventListener('click', () => {
+      courseForm.reset();
+      courseFormId.value = ''; // clear editing flag
+      courseModalTitle.innerText = 'Добавить новый курс';
+      btnSubmitCourse.innerText = 'Добавить курс';
+      openModal(courseModal);
+    });
+
+    // Handle course submission (Add or Edit)
+    courseForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const title = courseTitleInput.value.trim();
+      const desc = courseDescInput.value.trim();
+      const price = parseInt(coursePriceInput.value);
+      const imgPath = courseImageSelect.value;
+      const editId = courseFormId.value;
+
+      if (!title || !desc || isNaN(price)) return;
+
+      if (editId) {
+        // EDIT MODE
+        const courseIdx = courses.findIndex(c => c.id === editId);
+        if (courseIdx !== -1) {
+          courses[courseIdx].title = title;
+          courses[courseIdx].desc = desc;
+          courses[courseIdx].price = price;
+          courses[courseIdx].image = imgPath;
+          
+          saveCoursesToStorage();
+          checkRoleStatus(); // Re-render stats and carousel
+          closeModal(courseModal);
+          alert('Курс успешно отредактирован!');
+        }
+      } else {
+        // ADD MODE
+        const newCourse = {
+          id: Date.now().toString(), // unique simple id
+          title: title,
+          desc: desc,
+          price: price,
+          image: imgPath,
+          badge: 'Новый'
+        };
+        
+        courses.push(newCourse);
+        saveCoursesToStorage();
+        checkRoleStatus();
+        closeModal(courseModal);
+        alert('Новый курс успешно добавлен в каталог!');
+      }
+    });
+
+    // Open Edit Course Modal
+    window.openEditCourseModal = function(id) {
+      const course = courses.find(c => c.id === id);
+      if (!course) return;
+
+      courseModalTitle.innerText = 'Редактировать курс';
+      btnSubmitCourse.innerText = 'Сохранить изменения';
+      
+      // Populate fields
+      courseFormId.value = course.id;
+      courseTitleInput.value = course.title;
+      courseDescInput.value = course.desc;
+      coursePriceInput.value = course.price;
+      courseImageSelect.value = course.image;
+
+      openModal(courseModal);
+    };
+
+    // Delete Course
+    window.deleteCourse = function(id) {
+      if (confirm('Вы уверены, что хотите безвозвратно удалить этот курс из каталога?')) {
+        // Remove from list
+        courses = courses.filter(c => c.id !== id);
+        saveCoursesToStorage();
+        
+        // Remove from cart if it was added
+        cart = cart.filter(item => item.id !== id);
+        saveCartToStorage();
+        updateCartBadge();
+        renderCartItems();
+
+        checkRoleStatus(); // Re-renders stats & carousel
+        alert('Курс удален из системы.');
+      }
+    };
+
+    /* ==========================================================================
+       F. SHOPPING CART ENGINE (CART DRAWER, CHECKOUT SIMULATOR)
+       ========================================================================== */
+    
+    // Add Item to Cart Array
+    window.addToCart = function(id) {
+      const course = courses.find(c => c.id === id);
+      if (!course) return;
+
+      // Check if course already in cart
+      const exists = cart.some(item => item.id === id);
+      if (exists) {
+        alert('Этот курс уже добавлен в корзину!');
+        openCartDrawer();
+        return;
+      }
+
+      cart.push(course);
+      saveCartToStorage();
+      updateCartBadge();
+      renderCartItems();
+      
+      // Open drawer on add
+      openCartDrawer();
+    };
+
+    // Remove Item from Cart
+    window.removeFromCart = function(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCartToStorage();
+      updateCartBadge();
+      renderCartItems();
+    };
+
+    // Update Counter badge in Header
+    function updateCartBadge() {
+      cartBadgeCount.innerText = cart.length;
+      if (cart.length > 0) {
+        cartBadgeCount.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+          cartBadgeCount.style.transform = 'scale(1)';
+        }, 200);
+      }
+    }
+
+    // Render Items in Cart Drawer
+    function renderCartItems() {
+      cartItemsList.innerHTML = '';
+      
+      if (cart.length === 0) {
+        cartItemsList.innerHTML = `
+          <div class="cart-empty-state">
+            <svg class="cart-empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <p>Ваша корзина пуста.<br>Выберите подходящий курс, чтобы начать обучение.</p>
+          </div>
+        `;
+        cartTotalSum.innerText = '0 ₽';
+        btnCheckout.disabled = true;
+        btnCheckout.style.opacity = '0.5';
+        btnCheckout.style.cursor = 'not-allowed';
+        return;
+      }
+
+      btnCheckout.disabled = false;
+      btnCheckout.style.opacity = '1';
+      btnCheckout.style.cursor = 'pointer';
+
+      let total = 0;
+
+      cart.forEach(item => {
+        total += item.price;
+        const itemRow = document.createElement('div');
+        itemRow.className = 'cart-item';
+        itemRow.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+          <div class="cart-item-details">
+            <span class="cart-item-title">${item.title}</span>
+            <span class="cart-item-price">${Number(item.price).toLocaleString('ru-RU')} ₽</span>
+          </div>
+          <button class="btn-remove-item" onclick="removeFromCart('${item.id}')" title="Убрать из корзины">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        `;
+        cartItemsList.appendChild(itemRow);
+      });
+
+      cartTotalSum.innerText = total.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    // Checkout Simulating
+    btnCheckout.addEventListener('click', () => {
+      if (cart.length === 0) return;
+
+      // Calculate order metrics to increment Admin stats
+      const totalOrderSum = cart.reduce((sum, item) => sum + item.price, 0);
+      salesCount += cart.length;
+      revenueSum += totalOrderSum;
+      saveStatsToStorage();
+
+      // Clear Cart drawer
+      cart = [];
+      saveCartToStorage();
+      updateCartBadge();
+      renderCartItems();
+      
+      closeCartDrawer();
+      
+      // Open Success Modal & run Confetti canvas
+      openModal(checkoutSuccessModal);
+      triggerConfetti();
+    });
+
+    // Open/Close Cart Drawers
+    function openCartDrawer() {
+      cartOverlay.classList.add('active');
+      cartDrawer.classList.add('active');
+      body.style.overflow = 'hidden'; // prevent page scroll
+    }
+
+    function closeCartDrawer() {
+      cartOverlay.classList.remove('active');
+      cartDrawer.classList.remove('active');
+      body.style.overflow = '';
+    }
+
+    btnOpenCart.addEventListener('click', openCartDrawer);
+    btnCloseCart.addEventListener('click', closeCartDrawer);
+    cartOverlay.addEventListener('click', closeCartDrawer);
+
+    /* ==========================================================================
+       G. MODAL TOGGLE SYSTEM
+       ========================================================================== */
+    function openModal(modal) {
+      modal.classList.add('active');
+      body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove('active');
+      body.style.overflow = '';
+    }
+
+    btnCloseAuth.addEventListener('click', () => closeModal(authModal));
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeModal(authModal);
+    });
+
+    btnCloseCourseModal.addEventListener('click', () => closeModal(courseModal));
+    courseModal.addEventListener('click', (e) => {
+      if (e.target === courseModal) closeModal(courseModal);
+    });
+
+    btnCloseSuccess.addEventListener('click', () => closeModal(checkoutSuccessModal));
+    btnSuccessCloseAction.addEventListener('click', () => closeModal(checkoutSuccessModal));
+    checkoutSuccessModal.addEventListener('click', (e) => {
+      if (e.target === checkoutSuccessModal) closeModal(checkoutSuccessModal);
+    });
+
+    /* ==========================================================================
+       H. MOBILE NAVIGATION MENUS
+       ========================================================================== */
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenuToggle.classList.toggle('active');
+      navMenu.classList.toggle('mobile-active');
+      body.classList.toggle('overflow-hidden');
+    });
+
+    // Close menu when clicking nav links
+    const navLinksList = document.querySelectorAll('.nav-link');
+    navLinksList.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuToggle.classList.remove('active');
+        navMenu.classList.remove('mobile-active');
+        body.classList.remove('overflow-hidden');
+      });
+    });
+
+    /* ==========================================================================
+       I. SCROLL REVEAL ANIMATIONS (Intersection Observer)
+       ========================================================================== */
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const observerOptions = {
+      root: null,
+      threshold: 0.12,
+      rootMargin: '0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target); // trigger animation once
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* ==========================================================================
+       J. CANVAS CONFETTI FX
+       ========================================================================== */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let animationFrameId;
+
+    function resizeCanvas() {
+      // Set canvas size matching the parent success modal card size
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+
+    class ConfettiParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 8 + 6;
+        this.color = ['#3B82F6', '#8B5CF6', '#10B981', '#F59E0B', '#EF4444', '#EC4899'][Math.floor(Math.random() * 6)];
+        this.speedX = Math.random() * 4 - 2;
+        this.speedY = Math.random() * -5 - 3;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = Math.random() * 10 - 5;
+        this.gravity = 0.2;
+      }
+
+      update() {
+        this.speedY += this.gravity;
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.rotation += this.rotationSpeed;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+        ctx.restore();
+      }
+    }
+
+    function triggerConfetti() {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      
+      confettiPieces = [];
+      cancelAnimationFrame(animationFrameId);
+
+      // Generate particles from the center bottom
+      const startX = canvas.width / 2;
+      const startY = canvas.height - 40;
+
+      for (let i = 0; i < 150; i++) {
+        confettiPieces.push(new ConfettiParticle(startX, startY));
+      }
+
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      let activeParticles = false;
+
+      confettiPieces.forEach(particle => {
+        particle.update();
+        particle.draw();
+
+        // Check if particles still inside canvas viewports
+        if (particle.y < canvas.height + 20 && particle.x > -20 && particle.x < canvas.width + 20) {
+          activeParticles = true;
+        }
+      });
+
+      if (activeParticles) {
+        animationFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        window.removeEventListener('resize', resizeCanvas);
+      }
+    }
+
+    /* ==========================================================================
+       K. RUN ON LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      // First verify role status (Admin vs User theme variables)
+      checkRoleStatus();
+      
+      // Load cart components initially
+      updateCartBadge();
+      renderCartItems();
+    });
+
+  </script>
+</body>
+</html>
